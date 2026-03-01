@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>TECH TONIC 2K26 - Feedback</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #e8c84a;
+            --gold-dark: #b8962e;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.035);
+            --card-border: rgba(212, 175, 55, 0.12);
+            --purple: rgba(139, 92, 246, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated cosmic background ── */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #030305 0%, #0a0a12 25%, #0d0b14 50%, #0a0a0f 75%, #050507 100%);
+            z-index: -2;
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        /* Floating orbs */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 20%;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+            z-index: -1;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%, 0% 100%, 50% 0%, 100% 100%;
+            }
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-60px, 80px) scale(1.3);
+                opacity: 0.8;
+            }
+        }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, rgba(17, 17, 17, 0.95) 0%, rgba(10, 10, 10, 0.95) 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 22px 20px 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(16px, 4.5vw, 24px);
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+            animation: titleShimmer 3s linear infinite;
+        }
+
+        @keyframes titleShimmer {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .header p {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ── Main Container ── */
+        .main {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 30px 18px 50px;
+        }
+
+        /* ── Intro ── */
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .intro-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+            }
+        }
+
+        .intro h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(20px, 5.5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* ── Decorative divider ── */
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 28px;
+        }
+
+        /* ── Form Card ── */
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px 24px;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle inner glow */
+        .form-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .field {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.35s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.04);
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.08),
+                inset 0 0 20px rgba(212, 175, 55, 0.02);
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #444;
+        }
+
+        .field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* ── Section Label ── */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 28px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .section-label .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-label .section-icon.gold-bg {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .section-label h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-label p {
+            font-size: 11px;
+            color: #555;
+            margin-top: 1px;
+        }
+
+        /* ── Star Rating ── */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .rating-row:hover {
+            background: rgba(212, 175, 55, 0.03);
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .rating-row.rated {
+            border-color: rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .rating-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .rating-label .r-emoji {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .rating-label .r-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star-rating .star {
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            user-select: none;
+            filter: grayscale(100%) brightness(0.35);
+            line-height: 1;
+        }
+
+        .star-rating .star:hover {
+            transform: scale(1.25);
+        }
+
+        .star-rating .star.active {
+            filter: none;
+            animation: starPop 0.25s ease;
+        }
+
+        @keyframes starPop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .rating-value {
+            font-size: 11px;
+            color: #555;
+            text-align: center;
+            margin-top: 2px;
+            min-height: 16px;
+            transition: color 0.3s;
+        }
+
+        /* ── Submit Button ── */
+        .btn-submit {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 50%, var(--gold) 100%);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 16px;
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            margin-top: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 0 var(--gold-dark), 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 var(--gold-dark), 0 18px 40px rgba(212, 175, 55, 0.25);
+            animation: btnGradient 1.5s linear infinite;
+        }
+
+        @keyframes btnGradient {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--gold-dark), 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 6px 0 var(--gold-dark), 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: skewX(-20deg);
+        }
+
+        .btn-submit:hover::before {
+            animation: shimmer 0.8s forwards;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 999;
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: rgba(22, 163, 106, 0.9);
+            color: #fff;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .toast.error {
+            background: rgba(220, 38, 38, 0.9);
+            color: #fff;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* ── Success Screen ── */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .success-screen.visible {
+            display: block;
+            animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .success-check {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 100%);
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            animation: successPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes successPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .success-screen h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(22px, 6vw, 32px);
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .success-screen p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn-another {
+            display: inline-block;
+            padding: 14px 36px;
+            background: transparent;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50px;
+            color: var(--gold);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-another:hover {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Loading Spinner ── */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Progress Dots ── */
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .progress-dots .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .progress-dots .dot.filled {
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 480px) {
+            .header {
+                padding: 16px 15px 13px;
+            }
+
+            .header h1 {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .main {
+                padding: 22px 14px 40px;
+            }
+
+            .form-card {
+                padding: 24px 16px;
+                border-radius: 20px;
+            }
+
+            .field input,
+            .field textarea {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+
+            .star-rating .star {
+                font-size: 20px;
+            }
+
+            .rating-row {
+                padding: 12px 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .rating-label .r-name {
+                font-size: 12px;
+            }
+
+            .btn-submit {
+                padding: 15px;
+                font-size: 14px;
+            }
+
+            .toast {
+                bottom: 20px;
+                padding: 12px 20px;
+                font-size: 13px;
+                max-width: 92%;
+            }
+
+            .intro-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 26px;
+            }
+
+            .section-label .section-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .form-card {
+                padding: 18px 14px;
+            }
+
+            .star-rating .star {
+                font-size: 18px;
+            }
+
+            .star-rating {
+                gap: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>TECH TONIC 2K26</h1>
+        <p>✦ Event Feedback ✦</p>
+    </div>
+
+    <!-- Main -->
+    <div class="main" id="formSection">
+
+        <!-- Intro -->
+        <div class="intro">
+            <div class="intro-icon">💬</div>
+            <h2>Share Your Experience</h2>
+            <p>Your feedback helps us create even better events. Rate your TECH TONIC 2K26 experience below!</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Progress Dots -->
+        <div class="progress-dots" id="progressDots">
+            <div class="dot" id="dot0"></div>
+            <div class="dot" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
+            <div class="dot" id="dot4"></div>
+            <div class="dot" id="dot5"></div>
+            <div class="dot" id="dot6"></div>
+            <div class="dot" id="dot7"></div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form id="feedbackForm" onsubmit="submitFeedback(event)">
+
+                <!-- Name -->
+                <div class="field">
+                    <label>Your Name</label>
+                    <input type="text" id="fname" placeholder="Enter your full name" required
+                        oninput="updateProgress()">
+                </div>
+
+                <!-- College -->
+                <div class="field">
+                    <label>College</label>
+                    <input type="text" id="fcollege" placeholder="Enter your college name" required
+                        oninput="updateProgress()">
+                </div>
+
+                <!-- Ratings Section -->
+                <div class="section-label">
+                    <div class="section-icon gold-bg">⭐</div>
+                    <div>
+                        <h3>Rate Your Experience</h3>
+                        <p>Tap the stars for each category</p>
+                    </div>
+                </div>
+
+                <!-- Rating: Event -->
+                <div class="rating-row" id="row_event">
+                    <div class="rating-label">
+                        <span class="r-emoji">🎪</span>
+                        <span class="r-name">Event</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="event">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating: Food -->
+                <div class="rating-row" id="row_food">
+                    <div class="rating-label">
+                        <span class="r-emoji">🍽️</span>
+                        <span class="r-name">Food</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="food">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating: Coordinators -->
+                <div class="rating-row" id="row_coordinators">
+                    <div class="rating-label">
+                        <span class="r-emoji">👨‍💼</span>
+                        <span class="r-name">Coordinators</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="coordinators">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating: Students -->
+                <div class="rating-row" id="row_students">
+                    <div class="rating-label">
+                        <span class="r-emoji">👥</span>
+                        <span class="r-name">Students</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="students">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating: Registration -->
+                <div class="rating-row" id="row_registration">
+                    <div class="rating-label">
+                        <span class="r-emoji">📝</span>
+                        <span class="r-name">Registration</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="registration">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating: Overall -->
+                <div class="rating-row" id="row_overall">
+                    <div class="rating-label">
+                        <span class="r-emoji">🎯</span>
+                        <span class="r-name">Overall</span>
+                    </div>
+                    <div>
+                        <div class="star-rating" data-group="overall">
+                            <span class="star" data-value="1">⭐</span>
+                            <span class="star" data-value="2">⭐</span>
+                            <span class="star" data-value="3">⭐</span>
+                            <span class="star" data-value="4">⭐</span>
+                            <span class="star" data-value="5">⭐</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Section -->
+                <div class="section-label" style="margin-top:30px;">
+                    <div class="section-icon gold-bg">💭</div>
+                    <div>
+                        <h3>Comments</h3>
+                        <p>Tell us more about your experience</p>
+                    </div>
+                </div>
+
+                <!-- Feedback Text -->
+                <div class="field">
+                    <textarea id="fcomment" placeholder="What did you love? What can we improve? Share your thoughts..."
+                        required oninput="updateProgress()"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-submit" id="submitBtn">✨ SUBMIT FEEDBACK</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="main success-screen" id="successSection">
+        <div class="success-check">🎉</div>
+        <h2>Thank You!</h2>
+        <p>Your feedback has been submitted successfully.<br>We appreciate you taking the time to help us improve!</p>
+        <button class="btn-another" onclick="resetForm()">Submit Another Feedback</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+
+        /* ══════════════════════════════════════
+           CONFIGURATION — Update this URL after
+           deploying the Google Apps Script
+           ══════════════════════════════════════ */
+        const FEEDBACK_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+        /* Rating groups */
+        const ratingGroups = ["event", "food", "coordinators", "students", "registration", "overall"];
+        const ratings = {};
+        ratingGroups.forEach(g => ratings[g] = 0);
+
+        /* ── Star Rating Logic ── */
+        document.querySelectorAll(".star-rating").forEach(container => {
+            const group = container.dataset.group;
+            const starsInGroup = container.querySelectorAll(".star");
+            const row = document.getElementById("row_" + group);
+
+            starsInGroup.forEach(star => {
+                star.addEventListener("click", () => {
+                    ratings[group] = parseInt(star.dataset.value);
+                    renderStars(starsInGroup, ratings[group]);
+                    if (row) row.classList.add("rated");
+                    updateProgress();
+                });
+
+                star.addEventListener("mouseenter", () => {
+                    const val = parseInt(star.dataset.value);
+                    starsInGroup.forEach((s, i) => s.classList.toggle("active", i < val));
+                });
+            });
+
+            container.addEventListener("mouseleave", () => {
+                renderStars(starsInGroup, ratings[group]);
+            });
+        });
+
+        function renderStars(starsNodeList, value) {
+            starsNodeList.forEach((s, i) => s.classList.toggle("active", i < value));
+        }
+
+        /* ── Progress Dots ── */
+        function updateProgress() {
+            const checks = [
+                document.getElementById("fname").value.trim().length > 0,
+                document.getElementById("fcollege").value.trim().length > 0,
+                ...ratingGroups.map(g => ratings[g] > 0),
+            ];
+            /* dots: 0=name, 1=college, 2-7=ratings (no comment dot needed) */
+            checks.forEach((filled, i) => {
+                const dot = document.getElementById("dot" + i);
+                if (dot) dot.classList.toggle("filled", filled);
+            });
+        }
+
+        /* ── Toast ── */
+        function showToast(msg, type) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.className = "toast " + type + " show";
+            setTimeout(() => { toast.className = "toast"; }, 3500);
+        }
+
+        /* ── Submit ── */
+        function submitFeedback(e) {
+            e.preventDefault();
+
+            const missing = ratingGroups.filter(g => ratings[g] === 0);
+            if (missing.length > 0) {
+                showToast("⭐ Please rate all categories", "error");
+                /* Highlight unrated rows */
+                missing.forEach(g => {
+                    const row = document.getElementById("row_" + g);
+                    if (row) {
+                        row.style.borderColor = "rgba(239, 68, 68, 0.4)";
+                        setTimeout(() => row.style.borderColor = "", 2000);
+                    }
+                });
+                return;
+            }
+
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Submitting...';
+
+            const name = document.getElementById("fname").value.trim();
+            const college = document.getElementById("fcollege").value.trim();
+            const comment = document.getElementById("fcomment").value.trim();
+            const timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+            const params = new URLSearchParams({
+                name,
+                college,
+                eventRating: ratings.event,
+                foodRating: ratings.food,
+                coordinatorsRating: ratings.coordinators,
+                studentsRating: ratings.students,
+                registrationRating: ratings.registration,
+                overallRating: ratings.overall,
+                comment,
+                timestamp
+            });
+
+            fetch(FEEDBACK_SCRIPT_URL + "?" + params.toString())
+                .then(res => res.text())
+                .then(() => {
+                    document.getElementById("formSection").style.display = "none";
+                    document.getElementById("successSection").classList.add("visible");
+                })
+                .catch(() => {
+                    showToast("❌ Submission failed. Please try again.", "error");
+                    btn.disabled = false;
+                    btn.innerHTML = "✨ SUBMIT FEEDBACK";
+                });
+        }
+
+        /* ── Reset ── */
+        function resetForm() {
+            document.getElementById("feedbackForm").reset();
+            ratingGroups.forEach(g => {
+                ratings[g] = 0;
+                const container = document.querySelector(`[data-group="${g}"]`);
+                if (container) renderStars(container.querySelectorAll(".star"), 0);
+                const row = document.getElementById("row_" + g);
+                if (row) row.classList.remove("rated");
+            });
+            updateProgress();
+            document.getElementById("successSection").classList.remove("visible");
+            document.getElementById("formSection").style.display = "block";
+        }
+
+    </script>
+
+</body>
+
+</html>
