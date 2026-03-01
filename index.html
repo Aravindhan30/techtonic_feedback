@@ -911,13 +911,28 @@
     <!-- Toast -->
     <div class="toast" id="toast"></div>
 
+    <!-- Hidden iframe for Google Form submission -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
     <script>
 
         /* ══════════════════════════════════════
-           CONFIGURATION — Update this URL after
-           deploying the Google Apps Script
+           GOOGLE FORMS INTEGRATION
            ══════════════════════════════════════ */
-        const FEEDBACK_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScy-P8UuLKaMHPGQ-Vm_-AglH3qPBynLy7fQbpPV6csmSXZ2A/formResponse";
+
+        /* Google Form entry IDs */
+        const ENTRY = {
+            name: "entry.1192310388",
+            college: "entry.1064607591",
+            event: "entry.1465993310",
+            food: "entry.2108746661",
+            coordinators: "entry.2058766139",
+            students: "entry.1673776753",
+            registration: "entry.1236345438",
+            overall: "entry.341442054",
+            feedback: "entry.1361490552"
+        };
 
         /* Rating groups */
         const ratingGroups = ["event", "food", "coordinators", "students", "registration", "overall"];
@@ -960,7 +975,6 @@
                 document.getElementById("fcollege").value.trim().length > 0,
                 ...ratingGroups.map(g => ratings[g] > 0),
             ];
-            /* dots: 0=name, 1=college, 2-7=ratings (no comment dot needed) */
             checks.forEach((filled, i) => {
                 const dot = document.getElementById("dot" + i);
                 if (dot) dot.classList.toggle("filled", filled);
@@ -975,14 +989,13 @@
             setTimeout(() => { toast.className = "toast"; }, 3500);
         }
 
-        /* ── Submit ── */
+        /* ── Submit to Google Forms ── */
         function submitFeedback(e) {
             e.preventDefault();
 
             const missing = ratingGroups.filter(g => ratings[g] === 0);
             if (missing.length > 0) {
                 showToast("⭐ Please rate all categories", "error");
-                /* Highlight unrated rows */
                 missing.forEach(g => {
                     const row = document.getElementById("row_" + g);
                     if (row) {
@@ -997,35 +1010,41 @@
             btn.disabled = true;
             btn.innerHTML = '<span class="spinner"></span>Submitting...';
 
-            const name = document.getElementById("fname").value.trim();
-            const college = document.getElementById("fcollege").value.trim();
-            const comment = document.getElementById("fcomment").value.trim();
-            const timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+            /* Build a hidden form and submit to Google Forms via iframe */
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = GOOGLE_FORM_URL;
+            form.target = "hidden_iframe";
 
-            const params = new URLSearchParams({
-                name,
-                college,
-                eventRating: ratings.event,
-                foodRating: ratings.food,
-                coordinatorsRating: ratings.coordinators,
-                studentsRating: ratings.students,
-                registrationRating: ratings.registration,
-                overallRating: ratings.overall,
-                comment,
-                timestamp
-            });
+            const data = {
+                [ENTRY.name]: document.getElementById("fname").value.trim(),
+                [ENTRY.college]: document.getElementById("fcollege").value.trim(),
+                [ENTRY.event]: ratings.event,
+                [ENTRY.food]: ratings.food,
+                [ENTRY.coordinators]: ratings.coordinators,
+                [ENTRY.students]: ratings.students,
+                [ENTRY.registration]: ratings.registration,
+                [ENTRY.overall]: ratings.overall,
+                [ENTRY.feedback]: document.getElementById("fcomment").value.trim()
+            };
 
-            fetch(FEEDBACK_SCRIPT_URL + "?" + params.toString())
-                .then(res => res.text())
-                .then(() => {
-                    document.getElementById("formSection").style.display = "none";
-                    document.getElementById("successSection").classList.add("visible");
-                })
-                .catch(() => {
-                    showToast("❌ Submission failed. Please try again.", "error");
-                    btn.disabled = false;
-                    btn.innerHTML = "✨ SUBMIT FEEDBACK";
-                });
+            for (const [key, val] of Object.entries(data)) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = val;
+                form.appendChild(input);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+
+            /* Show success after a short delay */
+            setTimeout(() => {
+                document.getElementById("formSection").style.display = "none";
+                document.getElementById("successSection").classList.add("visible");
+            }, 1000);
         }
 
         /* ── Reset ── */
